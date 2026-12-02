@@ -49,7 +49,7 @@ td.n input{text-align:right}
 .cn table{border-collapse:collapse;width:100%}.cn td,.cn th{border:1px solid #000;padding:2px 4px;text-align:left;color:#000}.cn .r{text-align:right}
 .hd{display:flex;justify-content:space-between;gap:8px}.big{font-size:17px}
 .tp{border:1px solid #000;text-align:center;font-weight:700;font-size:14px;padding:3px;margin-bottom:3px}
-.stkw{width:100mm;height:70mm;border:1px solid #000;padding:3mm;margin:0 auto 8px;font-size:12px;background:#fff;color:#000}
+.stkw{width:2.9in;height:3.7in;border:1px solid #000;padding:3mm;margin:0 auto 8px;font-size:12px;background:#fff;color:#000}
 @media print{#pa.show{position:static;background:#fff;padding:0;overflow:visible}.bar{display:none!important}.sheet{width:auto;padding:0;margin:0}.cn{page-break-inside:avoid}.stkw{page-break-after:always;margin:0}}
 </style>
 <style>
@@ -112,6 +112,28 @@ body.bn{font-family:"Hind Siliguri","Noto Sans Bengali","Nirmala UI","Kalpurush"
 .sklot{font-size:26px;font-weight:800;background:#006a4e;color:#fff;padding:0 8px;border-radius:6px;white-space:nowrap;line-height:1.25}
 .skdst{font-size:34px;font-weight:800;color:#006a4e;border-top:1px dashed #006a4e;border-bottom:1px dashed #006a4e;margin:1mm 0;line-height:1.1;white-space:nowrap;overflow:hidden;text-transform:uppercase}
 .skrc{font-size:13px}.ska{font-size:9.5px}.skf{font-size:10px;margin-top:1px}
+</style>
+<style>
+.stkw{display:flex!important;flex-direction:column;width:2.9in;height:3.7in;border:2px solid #000!important;border-radius:2mm!important;background:#fff!important;color:#000!important;padding:0!important;overflow:hidden}
+.stkw .sh{background:#fff!important;color:#000!important;border-bottom:2px solid #000!important;padding:1.5mm 3mm!important}
+.stkw .lgs{height:9mm!important}
+.sbd2{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:1.5mm 3mm 2mm!important;line-height:1.15;color:#000!important}
+.skcn{font-size:40px!important;font-weight:800;color:#000!important}
+.sklot{font-size:34px!important;font-weight:800;background:#fff!important;color:#000!important;border:3px solid #000;padding:0 8px!important;border-radius:4px!important}
+.skdst{font-weight:800;color:#000!important;border-top:2px solid #000!important;border-bottom:2px solid #000!important;text-transform:uppercase;white-space:nowrap;overflow:hidden;line-height:1.1;padding:1px 0;margin:0!important}
+.skrc{font-size:15px!important}.ska{font-size:12px!important}.skf{font-size:12px!important;margin:0!important}
+.stkw .cd2{border:2px solid #000!important;color:#000!important;padding:0 6px!important;font-weight:800;float:right;border-radius:3px!important;background:#fff!important}
+</style>
+<style>
+.skr{flex-direction:column!important;align-items:stretch!important;gap:1.5mm}
+.skcn{font-size:36px!important;text-align:center}
+.sklot{font-size:30px!important;text-align:center;padding:0 4px!important}
+.skrc{font-size:15px!important}.ska{font-size:11px!important}.skf{font-size:11px!important}
+.stkw .sh b{font-size:12px!important}
+</style>
+<style>
+.cn{position:relative}.cn .ch,.cn .cb{position:relative;z-index:1}
+.cn .ntc{margin-top:3px;padding-top:2px;border-top:1px solid #006a4e;text-align:center;font:700 11px/1.3 "Hind Siliguri","Noto Sans Bengali","Nirmala UI","Kalpurush",sans-serif;color:#c62828}
 </style>
 </head>
 <body>
@@ -240,7 +262,7 @@ b.items.map(function(i,k){return '<tr><td>'+(k+1)+'</td><td>'+E(i.n)+(i.d?' ('+E
 '<tr><td><b>Total'+(rc?' (Freight + Charge)':'')+'</b></td><td><b>'+b.total+'</b></td></tr></table><p>In word: '+W(b.total)+' Taka (Only) · Payment: <b>'+(b.pay||'-')+'</b></p>'+
 '<p style="margin-top:28px;display:flex;justify-content:space-between"><span>Sender / Receiver Sign</span><span>Authorized Sign</span></p></div>'}).join('');
 $('pa').innerHTML=h;window.print()}
-function pst(b){pg('size:100mm 70mm;margin:0');var h='';
+function pst(b){pg('size:2.9in 3.7in;margin:0');var h='';
 for(var i=1;i<=Math.max(1,Math.min(b.lots,200));i++)h+='<div class="stk"><b style="font-size:16px">Matri Express</b> <span style="float:right">'+b.id+'</span><hr><b style="font-size:16px">To: '+E(b.rb)+'</b><br>'+E(b.rn)+' · '+E(b.r1)+'<br>From: '+E(b.sn)+'<br>'+b.pr+' · Pkg '+i+'/'+b.lots+(b.cond?'<br><b>COND: '+b.ca+' Tk</b>':'')+'</div>';
 $('pa').innerHTML=h;window.print()}
 function rep(){var a=$('f1').value,z=$('f2').value,p=$('f3').value,L=VB().filter(function(b){return(!a||b.date>=a)&&(!z||b.date<=z)&&(!p||(p=='-'?!b.pay:b.pay==p))});
@@ -271,7 +293,7 @@ var one=function(cp){return '<div class="cn"><div class="hd"><div><b class="big"
 '<p style="margin:6px 0 0">In word: '+W(b.total)+' Taka only</p></div>'};
 show('<div class="sheet">'+['Customer Copy','Office Copy','Delivery Copy'].map(one).join('')+'</div>','size:A4;margin:4mm')}
 function pst(b){var h='';for(var i=1;i<=Math.max(1,Math.min(b.lots,200));i++)h+='<div class="stkw"><b style="font-size:16px">Matri Express</b> <span style="float:right">'+E(b.id)+'</span><hr><b style="font-size:16px">To: '+E(b.rb)+'</b><br>'+E(b.rn)+' · '+E(b.r1)+'<br>From: '+E(b.sn)+'<br>'+b.pr+' · Pkg '+i+'/'+b.lots+(b.cond?'<br><b>COND: '+b.ca+' Tk</b>':'')+'</div>';
-show(h,'size:100mm 70mm;margin:0')}
+show(h,'size:2.9in 3.7in;margin:0')}
 var cv='dash',XD='';
 function today(){return new Date().toISOString().slice(0,10)}
 function tg(){$('sm').classList.toggle('hide')}
@@ -307,10 +329,13 @@ function evB(b,s){return(s=='Booked'||s=='Manifested'||s=='In Transit')?BR:b.rb}
 function setSt(b,s,n){addTL(b.id,s,evB(b,s),n);if(s=='Delivered'){b.dl=today();if(!b.smsD){b.smsD=1;qsms(b,'dlv')}}keep()}
 function fm(t){return t&&t.length>10?new Date(t).toLocaleString():t||''}
 function mig(){B.forEach(function(b){if(TL.some(function(t){return t.cn==b.id}))return;(b.log||[{s:'Booked',t:b.date}]).filter(function(x){return x.s.indexOf('Payment')!=0}).forEach(function(x){TL.push({cn:b.id,status:x.s=='Arrived at Destination Branch'?'Arrived at Branch':x.s,branch_id:0,branch:x.s=='Booked'?BR:'',note:x.n||'',updated_by:'Admin',created_at:x.t})});if(b.dl&&!TL.some(function(t){return t.cn==b.id&&t.status=='Delivered'}))TL.push({cn:b.id,status:'Delivered',branch_id:0,branch:b.rb,note:'',updated_by:'Admin',created_at:b.dl})});kt()}
-function opt(a,ph){return '<option value="">'+ph+'</option>'+a.map(function(x){return '<option>'+x+'</option>'}).join('')}
+var TH={"Dhaka":["Adabor","Ashulia","Badda","Banani","Bangshal","Bhashantek","Bimanbandar","Cantonment","Chawkbazar","Dakshinkhan","Darus Salam","Demra","Dhanmondi","Gendaria","Gulshan","Hatirjheel","Hazaribagh","Jatrabari","Kadamtali","Kafrul","Kalabagan","Kamrangirchar","Khilgaon","Khilkhet","Kotwali","Lalbagh","Mirpur","Mohammadpur","Motijheel","Mugda","New Market","Pallabi","Paltan","Ramna","Rampura","Sabujbagh","Shah Ali","Shahbagh","Sher-e-Bangla Nagar","Shyampur","Sutrapur","Tejgaon","Tejgaon Industrial Area","Turag","Uttar Khan","Uttara East","Uttara West","Vatara","Wari"],"Gazipur":["Basan","Gachha","Joydebpur","Konabari","Pubail","Tongi East","Tongi West"],"Narayanganj":["Bandar","Fatullah","Siddhirganj"],"Chattogram":["Akbar Shah","Bakalia","Bandar","Bayazid Bostami","Chandgaon","Chawkbazar","Double Mooring","EPZ","Halishahar","Khulshi","Kotwali","Pahartali","Panchlaish","Patenga","Sadarghat"],"Khulna":["Aranghata","Daulatpur","Harintana","Khalishpur","Khan Jahan Ali","Khulna Sadar","Labanchara","Sonadanga"],"Rajshahi":["Boalia","Chandrima","Damkura","Kashiadanga","Katakhali","Motihar","Rajpara","Shah Makhdum"],"Sylhet":["Airport","Jalalabad","Kotwali","Moglabazar","Shah Poran"],"Barishal":["Airport","Bandar","Kawnia","Kotwali"],"Rangpur":["Hazirhat","Kotwali","Mahiganj","Tajhat"]};
+Object.assign(BNG,{"Adabor":"আদাবর","Ashulia":"আশুলিয়া","Badda":"বাড্ডা","Banani":"বনানী","Bangshal":"বংশাল","Bhashantek":"ভাসানটেক","Bimanbandar":"বিমানবন্দর","Cantonment":"ক্যান্টনমেন্ট","Chawkbazar":"চকবাজার","Dakshinkhan":"দক্ষিণখান","Darus Salam":"দারুস সালাম","Demra":"ডেমরা","Dhanmondi":"ধানমন্ডি","Gendaria":"গেন্ডারিয়া","Gulshan":"গুলশান","Hatirjheel":"হাতিরঝিল","Hazaribagh":"হাজারীবাগ","Jatrabari":"যাত্রাবাড়ী","Kadamtali":"কদমতলী","Kafrul":"কাফরুল","Kalabagan":"কলাবাগান","Kamrangirchar":"কামরাঙ্গীরচর","Khilgaon":"খিলগাঁও","Khilkhet":"খিলক্ষেত","Kotwali":"কোতোয়ালী","Lalbagh":"লালবাগ","Mirpur":"মিরপুর","Mohammadpur":"মোহাম্মদপুর","Motijheel":"মতিঝিল","Mugda":"মুগদা","New Market":"নিউমার্কেট","Pallabi":"পল্লবী","Paltan":"পল্টন","Ramna":"রমনা","Rampura":"রামপুরা","Sabujbagh":"সবুজবাগ","Shah Ali":"শাহ আলী","Shahbagh":"শাহবাগ","Sher-e-Bangla Nagar":"শেরেবাংলা নগর","Shyampur":"শ্যামপুর","Sutrapur":"সূত্রাপুর","Tejgaon":"তেজগাঁও","Tejgaon Industrial Area":"তেজগাঁও শিল্পাঞ্চল","Turag":"তুরাগ","Uttar Khan":"উত্তরখান","Uttara East":"উত্তরা পূর্ব","Uttara West":"উত্তরা পশ্চিম","Vatara":"ভাটারা","Wari":"ওয়ারী","Basan":"বাসন","Gachha":"গাছা","Joydebpur":"জয়দেবপুর","Konabari":"কোনাবাড়ী","Pubail":"পুবাইল","Tongi East":"টঙ্গী পূর্ব","Tongi West":"টঙ্গী পশ্চিম","Bandar":"বন্দর","Fatullah":"ফতুল্লা","Siddhirganj":"সিদ্ধিরগঞ্জ","Akbar Shah":"আকবর শাহ","Bakalia":"বাকলিয়া","Bayazid Bostami":"বায়েজিদ বোস্তামী","Chandgaon":"চান্দগাঁও","Double Mooring":"ডবলমুরিং","EPZ":"ইপিজেড","Halishahar":"হালিশহর","Khulshi":"খুলশী","Pahartali":"পাহাড়তলী","Panchlaish":"পাঁচলাইশ","Patenga":"পতেঙ্গা","Sadarghat":"সদরঘাট","Aranghata":"আড়ংঘাটা","Daulatpur":"দৌলতপুর","Harintana":"হরিণটানা","Khalishpur":"খালিশপুর","Khan Jahan Ali":"খানজাহান আলী","Khulna Sadar":"খুলনা সদর","Labanchara":"লবণচরা","Sonadanga":"সোনাডাঙ্গা","Boalia":"বোয়ালিয়া","Chandrima":"চন্দ্রিমা","Damkura":"দামকুড়া","Kashiadanga":"কাশিয়াডাঙ্গা","Katakhali":"কাটাখালী","Motihar":"মতিহার","Rajpara":"রাজপাড়া","Shah Makhdum":"শাহ মখদুম","Airport":"বিমানবন্দর","Jalalabad":"জালালাবাদ","Moglabazar":"মোগলাবাজার","Shah Poran":"শাহপরান","Kawnia":"কাউনিয়া","Hazirhat":"হাজীরহাট","Mahiganj":"মাহিগঞ্জ","Tajhat":"তাজহাট"});
+function opt(a,ph){var bn=S.lang=='bn';return '<option value="">'+ph+'</option>'+a.map(function(x){return '<option value="'+E(x)+'">'+E(bn?(BNG[x]||x):x)+'</option>'}).join('')}
+function setU(){var u=(GEO[$('rdv').value]||{})[$('rd').value]||[],t=TH[$('rd').value]||[],bn=S.lang=='bn',o=function(a){return a.map(function(x){return '<option value="'+E(x)+'">'+E(bn?(BNG[x]||x):x)+'</option>'}).join('')};
+$('ru').innerHTML='<option value="">'+(u.length?'Select Upazila':'Select district first')+'</option>'+o(u)+(t.length?'<optgroup label="'+(bn?'\u09b6\u09b9\u09b0 / \u09a5\u09be\u09a8\u09be \u098f\u09b2\u09be\u0995\u09be':'City / Thana areas')+'">'+o(t)+'</optgroup>':'')}
 function setDv(){$('rdv').innerHTML=opt(DIV.map(function(d){return d.name}),'Select Division')}
 function setD(){$('rd').innerHTML=opt(Object.keys(GEO[$('rdv').value]||{}),'Select District')}
-function setU(){var u=(GEO[$('rdv').value]||{})[$('rd').value]||[];$('ru').innerHTML=opt(u,u.length?'Select Upazila':'Select district first')}
 function setBr(){}
 function dlv(i){setSt(B[i],'Delivered','');go(cv)}
 function rtn(i){setSt(B[i],'Returned','');go(cv)}
@@ -374,7 +399,7 @@ USERS.push({id:Date.now(),name:n,un:un,ph:H(pw),role:'branch',branch:b,status:'p
 function apU(id){USERS.forEach(function(u){if(u.id==id)delete u.status});ku();go('set')}
 function logout(){S.uid=0;sv();U=null;lbOpts();$('lg').classList.remove('hide')}
 function initAuth(){if(!USERS.length){USERS=[{id:1,name:'Admin',un:'admin',ph:H('admin123'),role:'admin',branch:''}];ku()}lbOpts();var u=USERS.filter(function(x){return x.id==S.uid})[0];if(u)enter(u)}
-function fill(t,b){var m={cn:b.id,from:b.bp||BR,to:[b.ru,b.rd].filter(Boolean).join(', '),rn:b.rn,sn:b.sn,total:b.total,pay:b.pay||'-',date:today()};return t.replace(/\{(\w+)\}/g,function(a,k){return m[k]!=null?m[k]:a})}
+function fill(t,b){var m={cn:b.id,from:b.bp||BR,to:[b.ru,b.rd,b.rdv].filter(Boolean).join(', '),rn:b.rn,sn:b.sn,total:b.total,pay:b.pay||'-',date:today()};return t.replace(/\{(\w+)\}/g,function(a,k){return m[k]!=null?m[k]:a})}
 function ph(n){n=String(n).replace(/[^\d+]/g,'');if(/^01\d{9}$/.test(n))return '+88'+n;if(/^8801\d{9}$/.test(n))return '+'+n;return n}
 function qsms(b,ev){var m=fill(ev=='book'?(S.tb||TB):(S.td||TD),b),seen={};[b.sp,b.r1].forEach(function(n){var p=ph(n);if(!p||seen[p])return;seen[p]=1;SM.push({id:String(Date.now())+Math.floor(Math.random()*1e4),t:new Date().toISOString(),to:p,cn:b.id,ev:ev,msg:m,st:'Queued',bp:b.bp||BR})});ks()}
 function smk(id){SM.forEach(function(x){if(x.id==id)x.st='Sent'});ks();setTimeout(function(){go('sms')},500)}
@@ -413,7 +438,7 @@ function walk(r){if(r.nodeType==3){tn(r);return}if(r.nodeType!=1)return;ta(r);[]
 new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,walk);if(m.type=='characterData')tn(m.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true});
 function setL(l){S.lang=l;sv();theme();walk(document.body);calc()}
 function pcn(b){var rows=b.items.map(function(i,k){return '<tr><td>'+(k+1)+'</td><td>'+E(i.n)+'</td><td>'+E(i.d)+'</td><td class="r">'+i.l+'</td><td class="r">'+i.a.toFixed(2)+'</td><td class="r">'+i.t.toFixed(2)+'</td></tr>'}).join('');
-var x=rv(b),snd=x[0],rcv=x[1],rc=b.cond&&b.payer=='Receiver',ad=[b.ra,[b.ru,b.rd].filter(Boolean).join(', ')].filter(Boolean).map(E).join('<br>');
+var x=rv(b),snd=x[0],rcv=x[1],rc=b.cond&&b.payer=='Receiver',ad=[b.ra,[b.ru,b.rd,b.rdv].filter(Boolean).join(', ')].filter(Boolean).map(E).join('<br>');
 var sm='<tr><td>Total Item Amount</td><td class="r">'+b.sub.toFixed(2)+'</td></tr>'+(b.disc?'<tr><td>Discount</td><td class="r">-'+b.disc.toFixed(2)+'</td></tr>':'')+
 (b.cond?'<tr><td>Condition Amount</td><td class="r">'+b.ca.toFixed(2)+'</td></tr><tr><td>Condition Charge ('+b.payer+(rc?'':', not in total')+')</td><td class="r">'+b.ch.toFixed(2)+'</td></tr>':'')+
 '<tr><td><b>Total Amount</b></td><td class="r"><b>'+b.total.toFixed(2)+'</b></td></tr><tr><td>Total Receivable From Sender</td><td class="r"><b>'+snd.toFixed(2)+'</b></td></tr><tr><td>Total Receivable From Receiver</td><td class="r"><b>'+rcv.toFixed(2)+'</b></td></tr>';
@@ -422,11 +447,11 @@ var one=function(cp){return '<div class="cn"><div class="ch"><div style="display
 '<div style="display:flex;gap:6px;margin:4px 0"><div class="bx"><h5>From (Sender)</h5>'+E(b.sn)+'<br>'+E(b.sa)+'<br>Phone: '+E(b.sp)+'</div><div class="bx"><h5>To (Receiver)</h5><b>'+E(b.rn)+'</b><br>'+ad+'<br>Phone: '+E(b.r1)+(b.r2?', '+E(b.r2):'')+'</div></div>'+
 '<div style="display:flex;gap:8px"><div style="flex:1.5"><table><tr><th>Id</th><th>Item Name</th><th>Description</th><th>LOT</th><th>Rate</th><th>Amount</th></tr>'+rows+'</table></div>'+
 '<div style="flex:1"><div class="tp" style="color:#c62828;border-color:#c62828">'+(b.pay||'-').toUpperCase()+' &nbsp;|&nbsp; Total: '+b.total.toFixed(2)+' Tk</div><table><tr><th style="font-size:13px">Total LOT : '+b.lots+'</th><th class="r">Total Amount</th></tr>'+sm+'</table></div></div>'+
-'<div style="margin-top:3px">In word: <b>'+W(b.total)+' Taka only</b></div><div class="ft"><span>Sender / Receiver Sign</span><span>Thank you for choosing Matri Express</span><span>Authorized Sign</span></div></div></div>'};
+'<div style="margin-top:3px">In word: <b>'+W(b.total)+' Taka only</b></div><div class="ft"><span>Sender / Receiver Sign</span><span>Thank you for choosing Matri Express</span><span>Authorized Sign</span></div><div class="ntc">সরকার ঘোষিত অবৈধ / নিষিদ্ধ পণ্য বুকিং করা হলে অথবা তথ্য গোপন করে বুকিং করা হলে তার বিরুদ্ধে আইনানুগ ব্যবস্থা গ্রহণ করা হবে।</div></div></div>'};
 show('<div class="sheet">'+['Customer Copy','Office Copy','Delivery Copy'].map(one).join('')+'</div>','size:A4;margin:4mm')}
-function pst(b){var h='',ad=[b.ra,b.ru,b.rd,b.rdv].filter(Boolean).map(E).join(', '),adb=[b.ra,BNG[b.ru]||b.ru,BNG[b.rd]||b.rd,BNG[b.rdv]||b.rdv].filter(Boolean).map(E).join(', '),N=Math.max(1,Math.min(b.lots,200));
-for(var i=1;i<=N;i++)h+='<div class="stkw"><div class="sh"><div style="display:flex;align-items:center;gap:6px"><img class="lgs" src="'+LG+'"><b style="font-size:12px">Matri Express</b></div><span style="font-size:11px;font-weight:700">'+(b.pr=='URGENT'?'URGENT':'')+'</span></div><div class="sbd2"><div class="skr"><div class="skcn">'+E(b.id)+'</div><div class="sklot">LOT '+i+'/'+N+'</div></div><div class="skdst">'+E(b.rb)+'</div><div class="skrc"><b>'+E(b.rn)+'</b> \u00b7 '+E(b.r1)+'</div><div class="ska">'+ad+'<br>'+adb+'</div><div class="skf">From: '+E(b.sn)+(b.cond?' <span class="cd2">COND: '+b.ca+' Tk</span>':'')+'</div></div></div>';
-show(h,'size:100mm 70mm;margin:0')}
+function pst(b){var h='',ad=[b.ra,b.ru,b.rd,b.rdv].filter(Boolean).map(E).join(', '),adb=[b.ra,BNG[b.ru]||b.ru,BNG[b.rd]||b.rd,BNG[b.rdv]||b.rdv].filter(Boolean).map(E).join(', '),N=Math.max(1,Math.min(b.lots,200)),dn=String(b.rb||''),fz=Math.max(18,Math.min(48,Math.floor(250/(0.64*Math.max(dn.length,1)))));
+for(var i=1;i<=N;i++)h+='<div class="stkw"><div class="sh"><div style="display:flex;align-items:center;gap:6px"><img class="lgs" src="'+LG+'"><b style="font-size:13px">Matri Express</b></div><span style="font-size:12px;font-weight:800">'+(b.pr=='URGENT'?'URGENT':'')+'</span></div><div class="sbd2"><div class="skr"><div class="skcn">'+E(b.id)+'</div><div class="sklot">LOT '+i+'/'+N+'</div></div><div class="skdst" style="font-size:'+fz+'px">'+E(dn)+'</div><div class="skrc"><b>'+E(b.rn)+'</b><br>'+E(b.r1)+'</div><div class="ska">'+ad+'<br>'+adb+'</div><div class="skf">From: '+E(b.sn)+' \u00b7 '+E(b.sp)+(b.cond?' <span class="cd2">COND: '+b.ca+' Tk</span>':'')+'</div></div></div>';
+show(h,'size:2.9in 3.7in;margin:0')}
 function go(v){cv=v;if(!XD)XD=today();['p1','p2','px'].forEach(function(i){$(i).classList.add('hide')});
 [].forEach.call(document.querySelectorAll('#sb a[data-v]'),function(a){a.classList.toggle('on',a.dataset.v==v)});
 if(v=='book')$('p1').classList.remove('hide');
@@ -631,6 +656,9 @@ return fs('CN Audit Log (Correction / Delete)','<div class="tw"><table class="re
 (function(){var p=document.getElementById('p1');if(p)p.insertAdjacentHTML('afterbegin','<div id="edb" class="hide" style="background:var(--ro);border:2px solid var(--dg);border-radius:6px;padding:8px 12px;margin-bottom:10px"></div>');
 var _nb=window.newB;window.newB=function(){EDIT='';_nb.apply(this,arguments);edBar()};
 var _sp=window.setP;window.setP=function(){return _sp()+(U&&U.role=='admin'?audBox():'')};edBar()})();
+</script>
+<script>
+(function(){var _sl=window.setL;window.setL=function(l){var a=$('rdv').value,b=$('rd').value,c=$('ru').value;_sl.apply(this,arguments);setDv();$('rdv').value=a;setD();$('rd').value=b;setU();$('ru').value=c}})();
 </script>
 </body>
 </html>

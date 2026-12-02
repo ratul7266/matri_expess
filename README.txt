@@ -28,3 +28,22 @@ v6 update:
 - CN Correction: Booking report / delivery list-e "Edit" button. CN number same thake, shudhu data bodlay. Save button "Update CN" hoye jay.
 - Delete: "Delete" button (confirm dey). Delete kora CN-er number abar use hoy na. Admin Settings > "CN Audit Log"-e theke Restore kora jay.
 - CN print-e CN number boro (34px). Sticker-e CN No, LOT (jemon LOT 2/5) ar Destination onek boro.
+
+v7 update:
+- Upazila dropdown-e "City / Thana areas" group (Dhaka: Mirpur, Uttara, Gulshan...; Gazipur: Tongi East/West...; Chattogram, Khulna, Rajshahi, Sylhet, Barishal, Rangpur, Narayanganj).
+- Bangla language-e Division/District/Upazila dropdown Bangla nam-e dekhay.
+- CN-er receiver address-e Division-o ashe.
+- Sticker: shudhu logo rongin, baki shob kalo-sada (thermal printer-er jonno), jayga bhore boro lekha.
+
+v8 update:
+- Sticker size 3 x 4 inch (landscape: 4in wide x 3in tall). Printer-e label size 4x3 inch set korben, margin 0, scale 100%.
+
+v9 update:
+- Sticker size: width 2.9 inch x height 3.7 inch (portrait). Printer-e label size 2.9 x 3.7 inch, margin 0, scale 100%.
+
+v10 update:
+- CN-er prottek copy-te Bangla watermark: "সরকার ঘোষিত অবৈধ মাল দিলে তার বিরুদ্ধে আইনানুগ ব্যবস্থা নেওয়া হবে।"
+
+v11 update:
+- CN-er Bangla watermark soriye deoa hoyeche.
+- CN-er prottek copy-r (Customer / Office / Delivery) nicher dike lal rongey notice: "সরকার ঘোষিত অবৈধ / নিষিদ্ধ পণ্য বুকিং করা হলে অথবা তথ্য গোপন করে বুকিং করা হলে তার বিরুদ্ধে আইনানুগ ব্যবস্থা গ্রহণ করা হবে।"
